@@ -3,156 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexusSMS | Global Enterprise Messaging Node</title>
-    <!-- MODERN TECH STACK CDNs -->
-    <script src="https://tailwindcss.com"></script>
-    <script defer src="https://unpkg.com"></script>
-    <script src="https://unpkg.com"></script>
-    <link href="https://googleapis.com" rel="stylesheet">
-
+    <title>Global SMM Wholesaler | API Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        :root { --glass: rgba(255, 255, 255, 0.03); }
-        body { background: #030712; font-family: 'Inter', sans-serif; color: white; overflow-x: hidden; }
-        .font-heading { font-family: 'Space Grotesk', sans-serif; }
-        .bento-card { background: var(--glass); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
-        .bento-card:hover { border-color: #6366f1; background: rgba(99, 102, 241, 0.05); transform: translateY(-5px); }
-        .mesh-gradient { background: radial-gradient(circle at 50% -20%, #1e1b4b 0%, #030712 100%); }
-        .animate-float { animation: float 6s ease-in-out infinite; }
-        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
-        input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 20px rgba(99, 102, 241, 0.2); }
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+        body { font-family: 'Outfit', sans-serif; background: #0f172a; color: #f1f5f9; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
+        /* Hide Google Translate bars */
+        .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon { display: none !important; } 
+        body { top: 0px !important; }
+        #google_translate_element { display: none; }
+        .skiptranslate iframe { visibility: hidden !important; }
     </style>
 </head>
-<body class="mesh-gradient min-h-screen">
+<body class="min-h-screen pb-12">
 
-    <!-- NAVIGATION -->
-    <nav class="flex justify-between items-center px-8 py-6 max-w-7xl mx-auto">
-        <div class="flex items-center gap-2">
-            <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                <i data-lucide="shield-check" class="text-white w-6"></i>
+<div id="app">
+    <nav class="glass sticky top-0 z-50 px-6 py-4 mb-8">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="bg-indigo-600 p-2 rounded-lg shadow-lg shadow-indigo-500/50">
+                    <i data-lucide="globe" class="text-white"></i>
+                </div>
+                <span class="text-xl font-bold tracking-tighter">SMM<span class="text-indigo-400">WIZ</span> PRO</span>
             </div>
-            <span class="text-xl font-heading font-bold tracking-tighter">NEXUS<span class="text-indigo-500">SMS</span></span>
+
+            <div class="flex items-center gap-4">
+                <div id="google_translate_element"></div>
+                <select id="lang-select" onchange="changeLanguage(this.value)" class="bg-slate-800 text-xs font-bold border border-slate-700 rounded-full px-4 py-2 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+                    <option value="en">🇺🇸 English</option>
+                    <option value="ar">🇸🇦 العربية</option>
+                    <option value="es">🇪🇸 Español</option>
+                    <option value="fr">🇫🇷 Français</option>
+                </select>
+
+                <div class="h-10 w-[1px] bg-slate-700 mx-2"></div>
+
+                <div class="flex flex-col text-right">
+                    <span class="text-[10px] uppercase text-slate-400 font-bold">Reseller Balance</span>
+                    <span id="balance-val" class="text-lg font-bold text-emerald-400 tracking-tight">$0.00</span>
+                </div>
+            </div>
         </div>
-        <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
-            <a href="#" class="hover:text-white transition">Network</a>
-            <a href="#" class="hover:text-white transition">Security</a>
-            <a href="#" class="hover:text-white transition">API Docs</a>
-        </div>
-        <button class="bg-white text-black px-5 py-2 rounded-full text-sm font-bold hover:bg-gray-200 transition">Log In</button>
     </nav>
 
-    <!-- HERO SECTION -->
-    <main class="max-w-7xl mx-auto px-6 pt-20 pb-32">
-        <div class="text-center mb-24">
-            <span class="px-4 py-1.5 rounded-full border border-indigo-500/30 text-indigo-400 text-xs font-bold tracking-widest uppercase mb-6 inline-block bg-indigo-500/10">
-                Tier-1 Global Routing Enabled
-            </span>
-            <h1 class="text-6xl md:text-8xl font-heading font-extrabold tracking-tight mb-8">
-                Send SMS at <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Enterprise Velocity.</span>
-            </h1>
-            <p class="text-gray-400 text-xl max-w-2xl mx-auto leading-relaxed">
-                Hyper-secure, zero-retention messaging architecture. Direct-to-carrier pathways in 190+ countries.
-            </p>
-        </div>
-
-        <!-- BENTO GRID INTERFACE -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-6" x-data="{ step: 1 }">
-            
-            <!-- LEFT: THE DISPATCHER (The Money Maker) -->
-            <div class="md:col-span-7 bento-card p-8 relative overflow-hidden">
-                <div class="relative z-10">
-                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
-                        <i data-lucide="send" class="text-indigo-500"></i> Dispatch Terminal
-                    </h3>
-                    
-                    <div class="space-y-6">
-                        <div>
-                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2 ml-1">Destination Protocol</label>
-                            <input type="text" placeholder="+1 (555) 000-0000" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-4 text-xl font-mono">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2 ml-1">Payload Content</label>
-                            <textarea rows="4" placeholder="Enter encrypted message..." class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-4 text-lg"></textarea>
-                        </div>
-                        
-                        <button class="w-full bg-indigo-600 hover:bg-indigo-500 py-5 rounded-xl font-bold text-xl transition-all flex items-center justify-center gap-3 shadow-2xl shadow-indigo-600/20">
-                            Execute Transaction <i data-lucide="arrow-right" class="w-5"></i>
-                        </button>
+    <main class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <aside class="lg:col-span-4 space-y-6">
+            <div class="glass p-6 rounded-3xl">
+                <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+                    <i data-lucide="plus-circle" class="text-indigo-400"></i> Wholesale Order
+                </h2>
+                <div class="space-y-4">
+                    <div class="space-y-1">
+                        <label class="text-[10px] uppercase font-bold text-slate-400 px-1">Service ID</label>
+                        <input type="number" id="srv-id" placeholder="Ex: 1024" class="w-full bg-slate-900/50 border border-slate-700 p-3 rounded-xl focus:border-indigo-500 outline-none transition-all">
                     </div>
-                </div>
-                <!-- Background visual -->
-                <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-indigo-600/10 blur-[100px] rounded-full"></div>
-            </div>
-
-            <!-- RIGHT: STATS & PRIVACY (Trust Indicators) -->
-            <div class="md:col-span-5 flex flex-col gap-6">
-                <!-- Status Card -->
-                <div class="bento-card p-6 flex-1 flex flex-col justify-center">
-                    <div class="flex items-center justify-between mb-4">
-                        <span class="text-gray-500 font-bold text-xs uppercase">System Latency</span>
-                        <span class="text-emerald-500 flex items-center gap-1 text-xs"><span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span> Operational</span>
+                    <div class="space-y-1">
+                        <label class="text-[10px] uppercase font-bold text-slate-400 px-1">Target URL</label>
+                        <input type="text" id="srv-link" placeholder="https://..." class="w-full bg-slate-900/50 border border-slate-700 p-3 rounded-xl focus:border-indigo-500 outline-none transition-all">
                     </div>
-                    <div class="text-4xl font-heading font-bold">42ms</div>
-                    <div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
-                        <div class="h-full bg-indigo-500 w-[85%]"></div>
+                    <div class="space-y-1">
+                        <label class="text-[10px] uppercase font-bold text-slate-400 px-1">Quantity</label>
+                        <input type="number" id="srv-qty" placeholder="Min: 100" class="w-full bg-slate-900/50 border border-slate-700 p-3 rounded-xl focus:border-indigo-500 outline-none transition-all">
                     </div>
-                </div>
-
-                <!-- Zero-Data Card -->
-                <div class="bento-card p-6 flex-1 border-emerald-500/20 bg-emerald-500/5">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
-                            <i data-lucide="shield" class="text-emerald-500"></i>
-                        </div>
-                        <div>
-                            <h4 class="font-bold">Zero-Retention Policy</h4>
-                            <p class="text-sm text-gray-400 leading-tight mt-1">Data is purged from RAM instantly upon carrier hand-off.</p>
-                        </div>
-                    </div>
+                    <button onclick="handleAction('add')" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 rounded-xl shadow-xl shadow-indigo-600/20 transition-all flex justify-center items-center gap-2">
+                        Execute Order <i data-lucide="zap" class="w-4 h-4"></i>
+                    </button>
                 </div>
             </div>
 
-            <!-- LOWER BENTO: GLOBE & API -->
-            <div class="md:col-span-4 bento-card p-6 h-64 flex flex-col justify-between">
-                <i data-lucide="globe" class="text-indigo-400 w-8 h-8"></i>
-                <div>
-                    <div class="text-2xl font-bold">194 Countries</div>
-                    <p class="text-gray-500 text-sm">Full GSM/CDMA support.</p>
+            <div class="glass p-6 rounded-3xl">
+                <h2 class="text-lg font-bold mb-4">Order Management</h2>
+                <div class="flex gap-2 mb-4">
+                    <input type="text" id="order-id" placeholder="Order ID" class="flex-1 bg-slate-900 border border-slate-700 p-3 rounded-xl outline-none">
+                    <button onclick="handleAction('status')" class="bg-slate-700 hover:bg-slate-600 px-4 rounded-xl"><i data-lucide="search"></i></button>
+                </div>
+                <div id="status-display" class="hidden p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-sm"></div>
+                <div class="grid grid-cols-2 gap-3 mt-4">
+                    <button onclick="handleAction('refill')" class="flex items-center justify-center gap-2 text-xs font-bold p-3 border border-emerald-500/30 text-emerald-400 rounded-xl hover:bg-emerald-500/10 transition">Refill</button>
+                    <button onclick="handleAction('cancel')" class="flex items-center justify-center gap-2 text-xs font-bold p-3 border border-red-500/30 text-red-400 rounded-xl hover:bg-red-500/10 transition">Cancel</button>
                 </div>
             </div>
-            <div class="md:col-span-8 bento-card p-6 h-64 bg-gradient-to-br from-indigo-900/20 to-transparent flex items-center justify-around">
-                <div class="text-center">
-                    <div class="text-3xl font-bold">99.99%</div>
-                    <p class="text-gray-500 text-sm">Uptime SLA</p>
+        </aside>
+
+        <section class="lg:col-span-8">
+            <div class="glass rounded-3xl overflow-hidden">
+                <div class="p-6 border-b border-white/5 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-xl font-bold">Wholesale Catalog</h2>
+                        <p class="text-xs text-slate-400">Updated every 5 minutes from SMMWIZ API</p>
+                    </div>
+                    <button onclick="fetchServices()" class="p-2 hover:bg-white/10 rounded-full transition active:rotate-180 duration-500">
+                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+                    </button>
                 </div>
-                <div class="w-px h-12 bg-white/10"></div>
-                <div class="text-center">
-                    <div class="text-3xl font-bold">AES-256</div>
-                    <p class="text-gray-500 text-sm">End-to-End</p>
-                </div>
-                <div class="w-px h-12 bg-white/10"></div>
-                <div class="text-center">
-                    <div class="text-3xl font-bold">Unlimited</div>
-                    <p class="text-gray-500 text-sm">Throughput</p>
+                <div class="overflow-x-auto max-h-[700px] custom-scrollbar">
+                    <table class="w-full text-left">
+                        <thead class="sticky top-0 bg-slate-900/90 backdrop-blur z-10">
+                            <tr>
+                                <th class="px-6 py-4 text-[10px] uppercase text-slate-500">Service ID</th>
+                                <th class="px-6 py-4 text-[10px] uppercase text-slate-500">Details</th>
+                                <th class="px-6 py-4 text-[10px] uppercase text-slate-500">Rate/1k</th>
+                                <th class="px-6 py-4 text-[10px] uppercase text-slate-500 text-right">Limits</th>
+                            </tr>
+                        </thead>
+                        <tbody id="services-target" class="divide-y divide-white/5">
+                            <tr><td colspan="4" class="p-20 text-center"><div class="animate-pulse text-slate-500">Syncing Service List...</div></td></tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
-        </div>
+        </section>
     </main>
+</div>
 
-    <!-- FOOTER TRUST BAR -->
-    <footer class="border-t border-white/5 py-12">
-        <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
-            <div class="flex items-center gap-6 opacity-30 grayscale invert">
-                <img src="https://wikimedia.org" class="h-6">
-                <img src="https://wikimedia.org" class="h-8">
-                <img src="https://wikimedia.org" class="h-5">
-            </div>
-            <p class="text-gray-600 text-sm">© 2026 Nexus Global Systems. No user data is stored on this infrastructure.</p>
-        </div>
-    </footer>
+<script>
+    // Configuration for the World's Cheapest Wholesale Provider (SMMWiz Example)
+    const API_CFG = {
+        endpoint: 'https://smmwiz.com/api/v2', // Updated to 2026 Wholesale leader
+        key: '7b0b68df64a52b5f6d99222de022d61a' // Replace with your actual SMMWiz Key
+    };
 
-    <script>
-        // Initialize Lucide icons
+    // Watcher: Forces Google Translate to translate dynamic API rows when they are added
+    const translationObserver = new MutationObserver(() => {
+        const selectedLang = document.getElementById('lang-select').value;
+        if (selectedLang !== 'en') {
+            changeLanguage(selectedLang);
+        }
+    });
+    translationObserver.observe(document.getElementById('services-target'), { childList: true });
+
+    async function handleAction(action) {
+        const params = new URLSearchParams({ key: API_CFG.key, action });
+        
+        if(action === 'add') {
+            params.append('service', document.getElementById('srv-id').value);
+            params.append('link', document.getElementById('srv-link').value);
+            params.append('quantity', document.getElementById('srv-qty').value);
+        } else if(['status', 'refill', 'cancel'].includes(action)) {
+            const id = document.getElementById('order-id').value;
+            if(!id) return alert("Please enter an Order ID");
+            params.append('order', id);
+        }
+
+        try {
+            const res = await fetch(API_CFG.endpoint, { method: 'POST', body: params });
+            const data = await res.json();
+            
+            if(data.error) return alert(`API Error: ${data.error}`);
+            
+            if(action === 'balance') {
+                document.getElementById('balance-val').innerText = `${data.balance} ${data.currency}`;
+            } else if(action === 'status') {
+                const box = document.getElementById('status-display');
+                box.classList.remove('hidden');
+                box.innerHTML = `
+                    <div class="flex justify-between"><span>Status:</span> <b class="capitalize text-indigo-400">${data.status}</b></div>
+                    <div class="flex justify-between"><span>Remains:</span> <b>${data.remains}</b></div>
+                `;
+            } else {
+                alert("Operation Successful!");
+                handleAction('balance');
+            }
+        } catch (e) { console.error(e); }
+    }
+
+    async function fetchServices() {
+        const target = document.getElementById('services-target');
+        try {
+            const res = await fetch(API_CFG.endpoint, { 
+                method: 'POST', 
+                body: new URLSearchParams({ key: API_CFG.key, action: 'services' }) 
+            });
+            const services = await res.json();
+            
+            target.innerHTML = services.map(s => `
+                <tr class="hover:bg-white/5 transition-colors border-l-2 border-transparent hover:border-indigo-500">
+                    <td class="px-6 py-4 font-mono text-indigo-400 font-bold">#${s.service}</td>
+                    <td class="px-6 py-4">
+                        <div class="text-sm font-bold">${s.name}</div>
+                        <div class="text-[10px] font-bold text-slate-500 uppercase">${s.category}</div>
+                    </td>
+                    <td class="px-6 py-4">
+                        <span class="text-emerald-400 font-black">$${s.rate}</span>
+                    </td>
+                    <td class="px-6 py-4 text-right text-[10px] text-slate-400 font-bold">
+                        ${s.min.toLocaleString()} - ${s.max.toLocaleString()}
+                    </td>
+                </tr>
+            `).join('');
+            lucide.createIcons();
+        } catch (e) { target.innerHTML = "Error loading wholesale data."; }
+    }
+
+    // Google Translate Core
+    function googleTranslateElementInit() {
+        new google.translate.TranslateElement({
+            pageLanguage: 'en',
+            includedLanguages: 'en,ar,es,fr'
+        }, 'google_translate_element');
+    }
+
+    function changeLanguage(langCode) {
+        const combo = document.querySelector('.goog-te-combo');
+        if (combo) {
+            combo.value = langCode;
+            combo.dispatchEvent(new Event('change'));
+        }
+    }
+
+    window.onload = () => {
         lucide.createIcons();
-    </script>
+        handleAction('balance');
+        fetchServices();
+        setInterval(() => handleAction('balance'), 30000); // Auto-refresh balance
+    };
+</script>
+<script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
