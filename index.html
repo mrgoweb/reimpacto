@@ -3,114 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global SMM Wholesaler | API Dashboard</title>
+    <title>SMMFollows | Wholesale Dashboard</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
-        body { font-family: 'Outfit', sans-serif; background: #0f172a; color: #f1f5f9; }
-        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.1); }
-        /* Hide Google Translate bars */
+        body { font-family: 'Outfit', sans-serif; background: #05070a; color: #f1f5f9; margin: 0; }
+        .glass { background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.05); }
         .goog-te-banner-frame.skiptranslate, .goog-te-gadget-icon { display: none !important; } 
         body { top: 0px !important; }
         #google_translate_element { display: none; }
-        .skiptranslate iframe { visibility: hidden !important; }
+
+        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .payment-track { display: flex; width: max-content; animation: scroll 30s linear infinite; }
+        .payment-card { width: 100px; height: 50px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; margin: 0 20px; filter: grayscale(1) brightness(2); opacity: 0.5; }
+        
+        select option { background: #0f172a; color: #fff; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #05070a; }
+        ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
     </style>
 </head>
-<body class="min-h-screen pb-12">
+<body class="min-h-screen">
+
+<div id="google_translate_element"></div>
 
 <div id="app">
-    <nav class="glass sticky top-0 z-50 px-6 py-4 mb-8">
+    <nav class="glass sticky top-0 z-50 px-6 py-4 shadow-2xl">
         <div class="container mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-2">
-                <div class="bg-indigo-600 p-2 rounded-lg shadow-lg shadow-indigo-500/50">
-                    <i data-lucide="globe" class="text-white"></i>
-                </div>
-                <span class="text-xl font-bold tracking-tighter">SMM<span class="text-indigo-400">WIZ</span> PRO</span>
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-600 p-2 rounded-xl"><i data-lucide="shield-check" class="text-white"></i></div>
+                <h1 class="text-xl font-black tracking-tighter uppercase">SMM<span class="text-blue-500">FOLLOWS</span></h1>
             </div>
 
-            <div class="flex items-center gap-4">
-                <div id="google_translate_element"></div>
-                <select id="lang-select" onchange="changeLanguage(this.value)" class="bg-slate-800 text-xs font-bold border border-slate-700 rounded-full px-4 py-2 outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
-                    <option value="en">🇺🇸 English</option>
-                    <option value="ar">🇸🇦 العربية</option>
-                    <option value="es">🇪🇸 Español</option>
-                    <option value="fr">🇫🇷 Français</option>
+            <div class="flex items-center gap-6">
+                <select id="lang-select" onchange="changeLanguage(this.value)" class="bg-slate-900 text-[10px] font-bold border border-slate-700 rounded-full px-4 py-2 outline-none cursor-pointer uppercase">
+                    <option value="en">English</option>
+                    <option value="ar">العربية</option>
                 </select>
-
-                <div class="h-10 w-[1px] bg-slate-700 mx-2"></div>
-
-                <div class="flex flex-col text-right">
-                    <span class="text-[10px] uppercase text-slate-400 font-bold">Reseller Balance</span>
-                    <span id="balance-val" class="text-lg font-bold text-emerald-400 tracking-tight">$0.00</span>
+                <div class="text-right">
+                    <p class="text-[9px] text-slate-500 font-bold uppercase tracking-widest">Account Balance</p>
+                    <p id="balance-val" class="text-lg font-black text-emerald-400 tracking-tight leading-none">Connecting...</p>
                 </div>
             </div>
         </div>
     </nav>
 
-    <main class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <aside class="lg:col-span-4 space-y-6">
-            <div class="glass p-6 rounded-3xl">
-                <h2 class="text-lg font-bold mb-6 flex items-center gap-2">
-                    <i data-lucide="plus-circle" class="text-indigo-400"></i> Wholesale Order
+    <div class="bg-slate-950 py-4 border-b border-white/5 overflow-hidden">
+        <div class="payment-track" id="payment-track"></div>
+    </div>
+
+    <main class="container mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <aside class="lg:col-span-5 space-y-6">
+            <div class="glass p-8 rounded-3xl shadow-xl border border-blue-500/10">
+                <h2 class="text-md font-bold mb-6 flex items-center gap-2">
+                    <i data-lucide="zap" class="text-blue-500"></i> Place New Order
                 </h2>
-                <div class="space-y-4">
-                    <div class="space-y-1">
-                        <label class="text-[10px] uppercase font-bold text-slate-400 px-1">Service ID</label>
-                        <input type="number" id="srv-id" placeholder="Ex: 1024" class="w-full bg-slate-900/50 border border-slate-700 p-3 rounded-xl focus:border-indigo-500 outline-none transition-all">
+                <div class="space-y-5">
+                    <div>
+                        <label class="text-[10px] uppercase font-bold text-slate-500 ml-1">Category</label>
+                        <select id="cat-select" onchange="updateServiceDropdown()" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-xl outline-none focus:border-blue-500 transition-all text-sm mt-1">
+                            <option value="">Loading Categories...</option>
+                        </select>
                     </div>
-                    <div class="space-y-1">
-                        <label class="text-[10px] uppercase font-bold text-slate-400 px-1">Target URL</label>
-                        <input type="text" id="srv-link" placeholder="https://..." class="w-full bg-slate-900/50 border border-slate-700 p-3 rounded-xl focus:border-indigo-500 outline-none transition-all">
+
+                    <div>
+                        <label class="text-[10px] uppercase font-bold text-slate-500 ml-1">Service</label>
+                        <select id="srv-select" onchange="updateLimits()" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-xl outline-none focus:border-blue-500 transition-all text-sm mt-1">
+                            <option value="">Select Category First</option>
+                        </select>
                     </div>
-                    <div class="space-y-1">
-                        <label class="text-[10px] uppercase font-bold text-slate-400 px-1">Quantity</label>
-                        <input type="number" id="srv-qty" placeholder="Min: 100" class="w-full bg-slate-900/50 border border-slate-700 p-3 rounded-xl focus:border-indigo-500 outline-none transition-all">
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-slate-500 ml-1">Rate per 1k</label>
+                            <div id="srv-rate" class="p-4 bg-slate-900/50 border border-white/5 rounded-xl text-emerald-400 font-bold text-sm mt-1">$0.00</div>
+                        </div>
+                        <div>
+                            <label class="text-[10px] uppercase font-bold text-slate-500 ml-1">Min/Max</label>
+                            <div id="srv-limit" class="p-4 bg-slate-900/50 border border-white/5 rounded-xl text-slate-400 font-bold text-sm mt-1">0 / 0</div>
+                        </div>
                     </div>
-                    <button onclick="handleAction('add')" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 rounded-xl shadow-xl shadow-indigo-600/20 transition-all flex justify-center items-center gap-2">
-                        Execute Order <i data-lucide="zap" class="w-4 h-4"></i>
-                    </button>
+
+                    <input type="text" id="srv-link" placeholder="Target Link (Profile/Post URL)" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-xl outline-none focus:border-blue-500 text-sm">
+                    <input type="number" id="srv-qty" placeholder="Quantity" class="w-full bg-slate-950 border border-slate-800 p-4 rounded-xl outline-none focus:border-blue-500 text-sm">
+                    
+                    <button onclick="handleAction('add')" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-5 rounded-2xl shadow-lg shadow-blue-600/20 transition-all uppercase tracking-widest">Confirm Order</button>
                 </div>
             </div>
 
-            <div class="glass p-6 rounded-3xl">
-                <h2 class="text-lg font-bold mb-4">Order Management</h2>
+            <div class="glass p-6 rounded-3xl border border-white/5">
+                <h2 class="text-md font-bold mb-4">Quick Status Check</h2>
                 <div class="flex gap-2 mb-4">
-                    <input type="text" id="order-id" placeholder="Order ID" class="flex-1 bg-slate-900 border border-slate-700 p-3 rounded-xl outline-none">
-                    <button onclick="handleAction('status')" class="bg-slate-700 hover:bg-slate-600 px-4 rounded-xl"><i data-lucide="search"></i></button>
+                    <input type="text" id="order-id" placeholder="Enter Order ID" class="w-full bg-slate-950 border border-slate-800 p-3 rounded-xl outline-none text-sm">
+                    <button onclick="handleAction('status')" class="bg-slate-800 px-6 rounded-xl text-xs font-bold hover:bg-slate-700 transition">CHECK</button>
                 </div>
-                <div id="status-display" class="hidden p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-sm"></div>
-                <div class="grid grid-cols-2 gap-3 mt-4">
-                    <button onclick="handleAction('refill')" class="flex items-center justify-center gap-2 text-xs font-bold p-3 border border-emerald-500/30 text-emerald-400 rounded-xl hover:bg-emerald-500/10 transition">Refill</button>
-                    <button onclick="handleAction('cancel')" class="flex items-center justify-center gap-2 text-xs font-bold p-3 border border-red-500/30 text-red-400 rounded-xl hover:bg-red-500/10 transition">Cancel</button>
-                </div>
+                <div id="status-display" class="hidden p-4 rounded-xl bg-blue-500/5 border border-blue-500/20 text-xs"></div>
             </div>
         </aside>
 
-        <section class="lg:col-span-8">
-            <div class="glass rounded-3xl overflow-hidden">
-                <div class="p-6 border-b border-white/5 flex justify-between items-center">
-                    <div>
-                        <h2 class="text-xl font-bold">Wholesale Catalog</h2>
-                        <p class="text-xs text-slate-400">Updated every 5 minutes from SMMWIZ API</p>
-                    </div>
-                    <button onclick="fetchServices()" class="p-2 hover:bg-white/10 rounded-full transition active:rotate-180 duration-500">
-                        <i data-lucide="refresh-cw" class="w-5 h-5"></i>
+        <section class="lg:col-span-7">
+            <div class="glass rounded-3xl overflow-hidden border border-white/5 shadow-2xl">
+                <div class="p-6 border-b border-white/5 flex justify-between items-center bg-white/[0.01]">
+                    <h2 class="text-lg font-bold">Service Overview</h2>
+                    <button onclick="fetchServices()" class="p-2 bg-blue-500/10 text-blue-400 rounded-full hover:bg-blue-500 hover:text-white transition-all">
+                        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
                     </button>
                 </div>
-                <div class="overflow-x-auto max-h-[700px] custom-scrollbar">
+                <div class="overflow-y-auto max-h-[700px]">
                     <table class="w-full text-left">
-                        <thead class="sticky top-0 bg-slate-900/90 backdrop-blur z-10">
+                        <thead class="bg-slate-900/90 sticky top-0 z-10">
                             <tr>
-                                <th class="px-6 py-4 text-[10px] uppercase text-slate-500">Service ID</th>
-                                <th class="px-6 py-4 text-[10px] uppercase text-slate-500">Details</th>
-                                <th class="px-6 py-4 text-[10px] uppercase text-slate-500">Rate/1k</th>
-                                <th class="px-6 py-4 text-[10px] uppercase text-slate-500 text-right">Limits</th>
+                                <th class="px-6 py-4 text-[10px] font-black text-slate-500 uppercase">ID</th>
+                                <th class="px-6 py-4 text-[10px] font-black text-slate-500 uppercase">Name</th>
+                                <th class="px-6 py-4 text-[10px] font-black text-slate-500 uppercase text-right">Price</th>
                             </tr>
                         </thead>
-                        <tbody id="services-target" class="divide-y divide-white/5">
-                            <tr><td colspan="4" class="p-20 text-center"><div class="animate-pulse text-slate-500">Syncing Service List...</div></td></tr>
-                        </tbody>
+                        <tbody id="services-table" class="divide-y divide-white/5">
+                            </tbody>
                     </table>
                 </div>
             </div>
@@ -119,105 +129,139 @@
 </div>
 
 <script>
-    // Configuration for the World's Cheapest Wholesale Provider (SMMWiz Example)
-    const API_CFG = {
-        endpoint: 'https://smmwiz.com/api/v2', // Updated to 2026 Wholesale leader
-        key: '7b0b68df64a52b5f6d99222de022d61a' // Replace with your actual SMMWiz Key
+    const CONFIG = {
+        API_URL: 'https://smmfollows.com/api/v2',
+        KEY: '6c4241b815f20e7c787fcb304d0aa8ef' 
     };
 
-    // Watcher: Forces Google Translate to translate dynamic API rows when they are added
-    const translationObserver = new MutationObserver(() => {
-        const selectedLang = document.getElementById('lang-select').value;
-        if (selectedLang !== 'en') {
-            changeLanguage(selectedLang);
-        }
-    });
-    translationObserver.observe(document.getElementById('services-target'), { childList: true });
+    let ALL_SERVICES = [];
 
-    async function handleAction(action) {
-        const params = new URLSearchParams({ key: API_CFG.key, action });
-        
-        if(action === 'add') {
-            params.append('service', document.getElementById('srv-id').value);
-            params.append('link', document.getElementById('srv-link').value);
-            params.append('quantity', document.getElementById('srv-qty').value);
-        } else if(['status', 'refill', 'cancel'].includes(action)) {
-            const id = document.getElementById('order-id').value;
-            if(!id) return alert("Please enter an Order ID");
-            params.append('order', id);
-        }
-
+    async function apiCall(params) {
+        params.append('key', CONFIG.KEY);
         try {
-            const res = await fetch(API_CFG.endpoint, { method: 'POST', body: params });
-            const data = await res.json();
+            const response = await fetch(CONFIG.API_URL, {
+                method: 'POST',
+                body: params
+                // Note: Mode 'no-cors' will not work here because we need to read the JSON response.
+            });
             
-            if(data.error) return alert(`API Error: ${data.error}`);
+            if (!response.ok) throw new Error('Network response was not ok');
             
-            if(action === 'balance') {
-                document.getElementById('balance-val').innerText = `${data.balance} ${data.currency}`;
-            } else if(action === 'status') {
-                const box = document.getElementById('status-display');
-                box.classList.remove('hidden');
-                box.innerHTML = `
-                    <div class="flex justify-between"><span>Status:</span> <b class="capitalize text-indigo-400">${data.status}</b></div>
-                    <div class="flex justify-between"><span>Remains:</span> <b>${data.remains}</b></div>
-                `;
-            } else {
-                alert("Operation Successful!");
-                handleAction('balance');
-            }
-        } catch (e) { console.error(e); }
+            return await response.json();
+        } catch (e) { 
+            console.error("API Error:", e);
+            return { error: "API Request Failed. This may be due to CORS restrictions on direct browser calls." }; 
+        }
     }
 
     async function fetchServices() {
-        const target = document.getElementById('services-target');
-        try {
-            const res = await fetch(API_CFG.endpoint, { 
-                method: 'POST', 
-                body: new URLSearchParams({ key: API_CFG.key, action: 'services' }) 
-            });
-            const services = await res.json();
-            
-            target.innerHTML = services.map(s => `
-                <tr class="hover:bg-white/5 transition-colors border-l-2 border-transparent hover:border-indigo-500">
-                    <td class="px-6 py-4 font-mono text-indigo-400 font-bold">#${s.service}</td>
-                    <td class="px-6 py-4">
-                        <div class="text-sm font-bold">${s.name}</div>
-                        <div class="text-[10px] font-bold text-slate-500 uppercase">${s.category}</div>
-                    </td>
-                    <td class="px-6 py-4">
-                        <span class="text-emerald-400 font-black">$${s.rate}</span>
-                    </td>
-                    <td class="px-6 py-4 text-right text-[10px] text-slate-400 font-bold">
-                        ${s.min.toLocaleString()} - ${s.max.toLocaleString()}
-                    </td>
-                </tr>
-            `).join('');
-            lucide.createIcons();
-        } catch (e) { target.innerHTML = "Error loading wholesale data."; }
+        const params = new URLSearchParams({ action: 'services' });
+        const data = await apiCall(params);
+        
+        if (Array.isArray(data)) {
+            ALL_SERVICES = data;
+            populateCategories();
+            renderTable();
+        }
     }
 
-    // Google Translate Core
+    function populateCategories() {
+        const catSelect = document.getElementById('cat-select');
+        const categories = [...new Set(ALL_SERVICES.map(s => s.category))];
+        
+        catSelect.innerHTML = '<option value="">-- Select a Category --</option>' + 
+            categories.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function updateServiceDropdown() {
+        const selectedCat = document.getElementById('cat-select').value;
+        const srvSelect = document.getElementById('srv-select');
+        
+        const filtered = ALL_SERVICES.filter(s => s.category === selectedCat);
+        srvSelect.innerHTML = '<option value="">-- Choose Service --</option>' + 
+            filtered.map(s => `<option value="${s.service}">${s.name}</option>`).join('');
+        
+        updateLimits(); 
+    }
+
+    function updateLimits() {
+        const srvId = document.getElementById('srv-select').value;
+        const service = ALL_SERVICES.find(s => s.service == srvId);
+        
+        if(service) {
+            document.getElementById('srv-rate').innerText = `$${service.rate}`;
+            document.getElementById('srv-limit').innerText = `${service.min} / ${service.max}`;
+        } else {
+            document.getElementById('srv-rate').innerText = `$0.00`;
+            document.getElementById('srv-limit').innerText = `0 / 0`;
+        }
+    }
+
+    function renderTable() {
+        const table = document.getElementById('services-table');
+        table.innerHTML = ALL_SERVICES.map(s => `
+            <tr class="hover:bg-white/5 text-[11px] border-l-2 border-transparent hover:border-blue-500">
+                <td class="px-6 py-3 font-mono text-blue-400">#${s.service}</td>
+                <td class="px-6 py-3 font-bold text-slate-300">${s.name}</td>
+                <td class="px-6 py-3 text-right text-emerald-400 font-black">$${s.rate}</td>
+            </tr>
+        `).join('');
+    }
+
+    async function handleAction(action) {
+        const params = new URLSearchParams({ action });
+        
+        if(action === 'add') {
+            params.append('service', document.getElementById('srv-select').value);
+            params.append('link', document.getElementById('srv-link').value);
+            params.append('quantity', document.getElementById('srv-qty').value);
+        } else if(action === 'status') {
+            params.append('order', document.getElementById('order-id').value);
+        }
+
+        const data = await apiCall(params);
+        if(data.error) return alert(data.error);
+
+        if(action === 'balance') {
+            document.getElementById('balance-val').innerText = `${data.balance} ${data.currency}`;
+        } else if(action === 'status') {
+            const box = document.getElementById('status-display');
+            box.classList.remove('hidden');
+            box.innerHTML = `<div class="flex justify-between">Status: <b class="text-blue-400 uppercase">${data.status}</b></div>
+                             <div class="flex justify-between">Remaining: <b>${data.remains}</b></div>`;
+        } else {
+            alert("Order Placed! ID: " + data.order);
+            updateBalance();
+        }
+    }
+
+    const updateBalance = () => handleAction('balance');
+
+    function initPayments() {
+        const track = document.getElementById('payment-track');
+        const icons = [
+            "https://img.icons8.com/color/48/visa.png", "https://img.icons8.com/color/48/mastercard.png",
+            "https://img.icons8.com/color/48/bitcoin.png", "https://img.icons8.com/color/48/tether.png",
+            "https://img.icons8.com/color/48/paypal.png", "https://img.icons8.com/color/48/binance.png"
+        ];
+        track.innerHTML = [...icons, ...icons].map(u => `<div class="payment-card"><img src="${u}"></div>`).join('');
+    }
+
     function googleTranslateElementInit() {
-        new google.translate.TranslateElement({
-            pageLanguage: 'en',
-            includedLanguages: 'en,ar,es,fr'
-        }, 'google_translate_element');
+        new google.translate.TranslateElement({ pageLanguage: 'en', includedLanguages: 'en,ar' }, 'google_translate_element');
     }
 
     function changeLanguage(langCode) {
         const combo = document.querySelector('.goog-te-combo');
-        if (combo) {
-            combo.value = langCode;
-            combo.dispatchEvent(new Event('change'));
-        }
+        if (combo) { combo.value = langCode; combo.dispatchEvent(new Event('change')); }
     }
 
     window.onload = () => {
         lucide.createIcons();
-        handleAction('balance');
+        initPayments();
         fetchServices();
-        setInterval(() => handleAction('balance'), 30000); // Auto-refresh balance
+        updateBalance();
+        setInterval(updateBalance, 60000);
     };
 </script>
 <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
