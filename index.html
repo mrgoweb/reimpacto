@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusSMS | Global Enterprise Messaging Node</title>
+    <!-- MODERN TECH STACK CDNs -->
+    <script src="https://tailwindcss.com"></script>
+    <script defer src="https://unpkg.com"></script>
+    <script src="https://unpkg.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+
+    <style>
+        :root { --glass: rgba(255, 255, 255, 0.03); }
+        body { background: #030712; font-family: 'Inter', sans-serif; color: white; overflow-x: hidden; }
+        .font-heading { font-family: 'Space Grotesk', sans-serif; }
+        .bento-card { background: var(--glass); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .bento-card:hover { border-color: #6366f1; background: rgba(99, 102, 241, 0.05); transform: translateY(-5px); }
+        .mesh-gradient { background: radial-gradient(circle at 50% -20%, #1e1b4b 0%, #030712 100%); }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        input:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 20px rgba(99, 102, 241, 0.2); }
+    </style>
+</head>
+<body class="mesh-gradient min-h-screen">
+
+    <!-- NAVIGATION -->
+    <nav class="flex justify-between items-center px-8 py-6 max-w-7xl mx-auto">
+        <div class="flex items-center gap-2">
+            <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <i data-lucide="shield-check" class="text-white w-6"></i>
+            </div>
+            <span class="text-xl font-heading font-bold tracking-tighter">NEXUS<span class="text-indigo-500">SMS</span></span>
+        </div>
+        <div class="hidden md:flex gap-8 text-sm font-medium text-gray-400">
+            <a href="#" class="hover:text-white transition">Network</a>
+            <a href="#" class="hover:text-white transition">Security</a>
+            <a href="#" class="hover:text-white transition">API Docs</a>
+        </div>
+        <button class="bg-white text-black px-5 py-2 rounded-full text-sm font-bold hover:bg-gray-200 transition">Log In</button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <main class="max-w-7xl mx-auto px-6 pt-20 pb-32">
+        <div class="text-center mb-24">
+            <span class="px-4 py-1.5 rounded-full border border-indigo-500/30 text-indigo-400 text-xs font-bold tracking-widest uppercase mb-6 inline-block bg-indigo-500/10">
+                Tier-1 Global Routing Enabled
+            </span>
+            <h1 class="text-6xl md:text-8xl font-heading font-extrabold tracking-tight mb-8">
+                Send SMS at <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">Enterprise Velocity.</span>
+            </h1>
+            <p class="text-gray-400 text-xl max-w-2xl mx-auto leading-relaxed">
+                Hyper-secure, zero-retention messaging architecture. Direct-to-carrier pathways in 190+ countries.
+            </p>
+        </div>
+
+        <!-- BENTO GRID INTERFACE -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6" x-data="{ step: 1 }">
+            
+            <!-- LEFT: THE DISPATCHER (The Money Maker) -->
+            <div class="md:col-span-7 bento-card p-8 relative overflow-hidden">
+                <div class="relative z-10">
+                    <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                        <i data-lucide="send" class="text-indigo-500"></i> Dispatch Terminal
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2 ml-1">Destination Protocol</label>
+                            <input type="text" placeholder="+1 (555) 000-0000" class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-4 text-xl font-mono">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase mb-2 ml-1">Payload Content</label>
+                            <textarea rows="4" placeholder="Enter encrypted message..." class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-4 text-lg"></textarea>
+                        </div>
+                        
+                        <button class="w-full bg-indigo-600 hover:bg-indigo-500 py-5 rounded-xl font-bold text-xl transition-all flex items-center justify-center gap-3 shadow-2xl shadow-indigo-600/20">
+                            Execute Transaction <i data-lucide="arrow-right" class="w-5"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- Background visual -->
+                <div class="absolute -right-20 -bottom-20 w-64 h-64 bg-indigo-600/10 blur-[100px] rounded-full"></div>
+            </div>
+
+            <!-- RIGHT: STATS & PRIVACY (Trust Indicators) -->
+            <div class="md:col-span-5 flex flex-col gap-6">
+                <!-- Status Card -->
+                <div class="bento-card p-6 flex-1 flex flex-col justify-center">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-gray-500 font-bold text-xs uppercase">System Latency</span>
+                        <span class="text-emerald-500 flex items-center gap-1 text-xs"><span class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></span> Operational</span>
+                    </div>
+                    <div class="text-4xl font-heading font-bold">42ms</div>
+                    <div class="mt-4 h-1 w-full bg-white/5 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-500 w-[85%]"></div>
+                    </div>
+                </div>
+
+                <!-- Zero-Data Card -->
+                <div class="bento-card p-6 flex-1 border-emerald-500/20 bg-emerald-500/5">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                            <i data-lucide="shield" class="text-emerald-500"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Zero-Retention Policy</h4>
+                            <p class="text-sm text-gray-400 leading-tight mt-1">Data is purged from RAM instantly upon carrier hand-off.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LOWER BENTO: GLOBE & API -->
+            <div class="md:col-span-4 bento-card p-6 h-64 flex flex-col justify-between">
+                <i data-lucide="globe" class="text-indigo-400 w-8 h-8"></i>
+                <div>
+                    <div class="text-2xl font-bold">194 Countries</div>
+                    <p class="text-gray-500 text-sm">Full GSM/CDMA support.</p>
+                </div>
+            </div>
+            <div class="md:col-span-8 bento-card p-6 h-64 bg-gradient-to-br from-indigo-900/20 to-transparent flex items-center justify-around">
+                <div class="text-center">
+                    <div class="text-3xl font-bold">99.99%</div>
+                    <p class="text-gray-500 text-sm">Uptime SLA</p>
+                </div>
+                <div class="w-px h-12 bg-white/10"></div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold">AES-256</div>
+                    <p class="text-gray-500 text-sm">End-to-End</p>
+                </div>
+                <div class="w-px h-12 bg-white/10"></div>
+                <div class="text-center">
+                    <div class="text-3xl font-bold">Unlimited</div>
+                    <p class="text-gray-500 text-sm">Throughput</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER TRUST BAR -->
+    <footer class="border-t border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div class="flex items-center gap-6 opacity-30 grayscale invert">
+                <img src="https://wikimedia.org" class="h-6">
+                <img src="https://wikimedia.org" class="h-8">
+                <img src="https://wikimedia.org" class="h-5">
+            </div>
+            <p class="text-gray-600 text-sm">© 2026 Nexus Global Systems. No user data is stored on this infrastructure.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
